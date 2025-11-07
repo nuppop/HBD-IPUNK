@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pixel Birthday for Irfan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0a0a2a, #1b1b5a);
+      color: white;
+      font-family: 'Press Start 2P', cursive;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1, p {
+      margin: 20px;
+    }
+
+    .hidden { display: none; }
+
+    button {
+      background: #00aaff;
+      border: 2px solid white;
+      padding: 10px 20px;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #00ccff;
+    }
+
+    button:hover { background: #00ccff; }
+
+    .shake { animation: shake 0.3s; }
+
+    @keyframes shake {
+      0% { transform: translate(3px, 0); }
+      25% { transform: translate(-3px, 0); }
+      50% { transform: translate(3px, 0); }
+      75% { transform: translate(-3px, 0); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* Falling snow */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: snowFall linear forwards;
+      pointer-events: none;
+      z-index: 3;
+      image-rendering: pixelated;
+    }
+
+    @keyframes snowFall {
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+
+    .screen {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      max-width: 600px;
+      padding: 30px;
+      border: 4px solid #00ccff;
+      border-radius: 8px;
+      background: rgba(0,0,50,0.0);
+      box-shadow: 0 0 20px #00ccff;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scene 1 -->
+  <div id="scene1" class="screen">
+    <h1>UNLOCK YOUR SURPRISE</h1>
+    <button id="pressButton">Press</button>
+  </div>
+
+  <!-- Scene 2 -->
+  <div id="scene2" class="screen hidden">
+    <p>Loading...</p>
+  </div>
+
+  <!-- Scene 3 -->
+  <div id="scene3" class="screen hidden">
+    <p>Hii bbe! Semoga Kamu Happy </p>
+    <button id="nextButton">Klik Lagi</button>
+  </div>
+
+  <!-- Scene 4 -->
+  <div id="scene4" class="screen hidden">
+    <p>Ready For Your Surprise bbe?</p>
+    <button id="yesButton">YES 💛</button>
+    <button id="noButton">NO 💢</button>
+  </div>
+
+  <!-- Scene 5 -->
+  <div id="scene5" class="screen hidden">
+    <p>Happy gaa kamu? 💫</p>
+    <button id="yaBtn">Yaa 💛</button>
+    <button id="tidakBtn">Tidak 😠</button>
+  </div>
+
+  <script>
+    const s1 = document.getElementById('scene1');
+    const s2 = document.getElementById('scene2');
+    const s3 = document.getElementById('scene3');
+    const s4 = document.getElementById('scene4');
+    const s5 = document.getElementById('scene5');
+    const press = document.getElementById('pressButton');
+    const next = document.getElementById('nextButton');
+    const yes = document.getElementById('yesButton');
+    const no = document.getElementById('noButton');
+    const yaBtn = document.getElementById('yaBtn');
+    const tidakBtn = document.getElementById('tidakBtn');
+
+    // ❄️ Efek salju
+    function createSnowflake() {
+      const snow = document.createElement('div');
+      snow.className = 'snowflake';
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.animationDuration = (3 + Math.random() * 3) + 's';
+      const size = 4 + Math.random() * 4;
+      snow.style.width = snow.style.height = size + 'px';
+      document.body.appendChild(snow);
+      setTimeout(() => snow.remove(), 6000);
+    }
+    setInterval(createSnowflake, 120);
+
+    // Transisi antar scene
+    press.onclick = () => {
+      s1.classList.add('hidden');
+      s2.classList.remove('hidden');
+      setTimeout(() => {
+        s2.classList.add('hidden');
+        s3.classList.remove('hidden');
+      }, 2000);
+    };
+
+    next.onclick = () => {
+      s3.classList.add('hidden');
+      s4.classList.remove('hidden');
+    };
+
+    // Tekan YES → tampil video, setelah selesai langsung ke Scene 5
+    yes.onclick = () => {
+      s4.innerHTML = `
+        <p>🎁 Surprise Time 💛</p>
+        <div style="position: relative; width: 100%; height: 0; padding-top: 177.7778%;
+         padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16);
+         margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
+         border-radius: 8px; will-change: transform;">
+          <iframe loading="lazy"
+            style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;"
+            src="https://www.canva.com/design/DAG39BPlAr4/u3MHjXOrzqolHPfAJbec7w/watch?embed"
+            allowfullscreen="allowfullscreen" allow="fullscreen">
+          </iframe>
+        </div>
+        <button id="doneButton">Udah selesai nonton ❤️</button>
+      `;
+
+      // Setelah tombol ditekan → langsung ke scene 5
+      const checkDone = setInterval(() => {
+        const done = document.getElementById('doneButton');
+        if (done) {
+          done.onclick = () => {
+            clearInterval(checkDone);
+            s4.classList.add('hidden');
+            s5.classList.remove('hidden');
+          };
+        }
+      }, 500);
+    };
+
+    // NO ditekan
+    no.onclick = () => {
+      s4.classList.add('shake');
+      setTimeout(() => s4.classList.remove('shake'), 400);
+      alert("You have to say YES 😠💢");
+    };
+
+    // Scene 5 – Happy gaa kamu?
+    yaBtn.onclick = () => {
+      s5.innerHTML = '<p>Yeyy makasii 💛</p>';
+      setTimeout(() => location.reload(), 2500);
+    };
+
+    tidakBtn.onclick = () => {
+      s5.classList.add('shake');
+      alert('Harus happy 😤');
+      setTimeout(() => s5.classList.remove('shake'), 400);
+    };
+  </script>
+</body>
+</html>
